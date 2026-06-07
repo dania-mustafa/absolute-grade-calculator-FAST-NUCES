@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator 🌸</title>
+    <style>
+        /* --- CUTE & GIRLY PINK THEME STYLES --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f5; /* Soft lavender blush pink background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4); /* Soft pink shadow */
+            border: 2px solid #ffb6c1; /* Light pink border */
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #ff69b4; /* Hot pink heading */
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #ff8da1;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="number"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ffb6c1;
+            border-radius: 15px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            color: #ff69b4;
+            background-color: #fff8f9;
+            transition: all 0.3s ease;
+        }
+
+        /* Changes border color when clicking inside the input box */
+        input[type="number"]:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 8px rgba(255, 105, 180, 0.3);
+        }
+
+        /* --- CUTE BUBBLY BUTTON --- */
+        .cute-btn {
+            background: linear-gradient(135deg, #ff8da1, #ff69b4);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Cute animation effect when hovering over the button */
+        .cute-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.5);
+            background: linear-gradient(135deg, #ff69b4, #ff477e);
+        }
+
+        .cute-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- RESULT AREA --- */
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 15px;
+            background-color: #fff5f7;
+            border: 1px dashed #ffb6c1;
+            color: #d1477a;
+            font-size: 18px;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-box strong {
+            color: #ff1493;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h2>Grading Scheme 🎀</h2>
+        
+        <div class="input-group">
+            <label for="marks">Enter Your Percentage:</label>
+            <input type="number" id="marks" placeholder="Enter marks here!" min="0" max="100" step="1">
+        </div>
+
+        <button class="cute-btn" onclick="calculateGrade()">Calculate ✨</button>
+
+        <div class="result-box" id="resultDisplay">
+            Your results will show up here! 💕
+        </div>
+    </div>
+
+    <script>
+        function calculateGrade() {
+            // Grab the input value from the user
+            const marksInput = document.getElementById('marks').value;
+            const resultBox = document.getElementById('resultDisplay');
+
+            // Validation: check if the input is empty or out of sensible bounds
+            if (marksInput === "" || marksInput < 0 || marksInput > 100) {
+                resultBox.innerHTML = "🌸 Please enter a valid percentage between 0 and 100!";
+                return;
+            }
+
+            const marks = parseFloat(marksInput);
+            let grade = "";
+            let cgpa = "";
+
+            /* EASY TO CUSTOMIZE REGION:
+               You can change the numbers below if your absolute grading criteria updates in the future!
+            */
+            if (marks < 50) {
+                grade = "F 😣";
+                cgpa = "0.00";
+            } else if (marks >= 50 && marks < 54) {
+                grade = "D 😓";
+                cgpa = "1.00";
+            } else if (marks >= 54 && marks < 58) {
+                grade = "D+ 🫥";
+                cgpa = "1.33";
+            } else if (marks >= 58 && marks < 62) {
+                grade = "C- 🫤";
+                cgpa = "1.67";
+            } else if (marks >= 62 && marks < 66) {
+                grade = "C 😐";
+                cgpa = "2.00";
+            } else if (marks >= 66 && marks < 70) {
+                grade = "C+ 😮‍💨";
+                cgpa = "2.33";
+            } else if (marks >= 70 && marks < 74) {
+                grade = "B- ☺️";
+                cgpa = "2.67";
+            } else if (marks >= 74 && marks < 78) {
+                grade = "B 🤗";
+                cgpa = "3.00";
+            } else if (marks >= 78 && marks < 82) {
+                grade = "B+ 😚";
+                cgpa = "3.33";
+            } else if (marks >= 82 && marks < 86) {
+                grade = "A- 🤩";
+                cgpa = "3.67";
+            } else if (marks >= 86 && marks < 90) {
+                grade = "A 😍";
+                cgpa = "4.00";
+            } else if (marks >= 90 && marks <= 100) {
+                grade = "A+ 🥳💫";
+                cgpa = "4.00";
+            }
+
+            // Display the gorgeous results to the user
+            resultBox.innerHTML = `
+                <div>Grade: <strong>${grade}</strong></div>
+                <div style="font-size: 15px; margin-top: 5px; color: #ff69b4;">CGPA: <strong>${cgpa}</strong></div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
